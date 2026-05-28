@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: todo-service-account
+  namespace: todo-app
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: todo-role
+  namespace: todo-app
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: todo-role-binding
+  namespace: todo-app
+subjects:
+  - kind: ServiceAccount
+    name: todo-service-account
+    namespace: todo-app
+roleRef:
+  kind: Role
+  name: todo-role
+  apiGroup: rbac.authorization.k8s.io

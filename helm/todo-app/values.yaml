@@ -1,0 +1,24 @@
+namespace: todo-app
+
+backend:
+  name: todo-backend
+  image: todo-backend:latest
+  replicas: 2
+  port: 5000
+
+frontend:
+  name: todo-frontend
+  image: todo-frontend:latest
+  replicas: 2
+  port: 80
+
+config:
+  appName: "Todo Kubernetes App"
+  backendPort: "5000"
+
+secret:
+  appSecret: "dG9kb3NlY3JldA=="
+
+ingress:
+  enabled: true
+  host: todo.local

@@ -1,0 +1,4 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: todo-appkubectl delete pod todo-frontend-bb6bb5fc6-fs7vd -n todo-app
